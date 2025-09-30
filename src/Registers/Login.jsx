@@ -11,10 +11,12 @@ import {
   clearPendingOtp,
 } from "./auth";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
-{"index.css"}
+{
+  ("index.css");
+}
 const Login = () => {
   const navigate = useNavigate();
-  const [step, setStep] = useState("creds"); 
+  const [step, setStep] = useState("creds");
   const [formValues, setFormValues] = useState({
     emailOrPhone: "",
     password: "",
@@ -26,9 +28,8 @@ const Login = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const emailOrPhone = formData.get('emailOrPhone')?.trim();
-    const password = formData.get('password')?.trim();
-
+    const emailOrPhone = formData.get("emailOrPhone")?.trim();
+    const password = formData.get("password")?.trim();
 
     if (!emailOrPhone || !password) {
       alert("Please enter email/phone and password");
@@ -86,17 +87,12 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center">
-      <div className="max-w-9xl w-full gap-14 flex  p-6  log flex-wrap">
-        <div className="flex items-center w-1/2 justify-center">
-          <img
-            src="/register.jpg"
-            alt="Shopping Cart with Phone"
-            className=" object-cover w-full xl:hidden pic"
-          />
-        </div>
-
-        <div className="flex flex-col justify-center">
+    <div className=" h-[700px] bg-gray-200 flex   justify-center ">
+      <div
+        className="justify-center gap-14 flex p-6 log 
+        bg-cover bg-no-repeat bg-center bg-opacity w-full"
+      >
+        <div className="  flex flex-col   justify-center shadow-2xl px-[100px] border border-transparent rounded-lg py-10">
           <h2 className="text-3xl font-bold mb-2">Log in to Exclusive</h2>
           <p className="text-gray-600 mb-8">Enter your details below</p>
 
@@ -107,7 +103,7 @@ const Login = () => {
                   type="text"
                   name="emailOrPhone"
                   placeholder="Email or Phone Number"
-                  className="w-full border-b border-gray-300 focus:outline-none focus:border-red-500 py-2"
+                  className="w-full border-b border-gray-500 focus:outline-none focus:border-red-500 py-2"
                   required
                 />
               </div>
@@ -117,7 +113,7 @@ const Login = () => {
                   type={showPassword ? "text" : "password"}
                   name="password"
                   placeholder="Password"
-                  className="w-full pr-12 border-b border-gray-300 focus:outline-none focus:border-red-500 py-2"
+                  className="w-full pr-12 border-b border-gray-500 focus:outline-none focus:border-red-500 py-2"
                   required
                 />
                 <button

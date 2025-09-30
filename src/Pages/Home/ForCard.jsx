@@ -2,21 +2,23 @@ import React from "react";
 import AllproBrandPRoducts from "../../Data/Items";
 import { FaShoppingCart } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 
 const ForCard = ({ cart, setCart }) => {
   const navigate = useNavigate();
   const containerRef = React.useRef(null);
 
+  // ✅ Ensure price is always numeric
   const addToCart = (id, image, name, price) => {
+    const numericPrice = Number(String(price).replace(/[^0-9.]/g, "")); // remove ₹ or any text
+
     const obj = {
       id,
       image,
       name,
-      price,
+      price: numericPrice,
       quantity: 1,
-      subtotal: price,
+      subtotal: numericPrice,
     };
 
     setCart((prevCart) => {
@@ -48,38 +50,41 @@ const ForCard = ({ cart, setCart }) => {
 
   return (
     <>
-      <div className="relative ">
-        <div ref={containerRef} className="grid grid-cols-3 gap-3 p-3  bnd">
+      <div className="relative">
+        <div
+          ref={containerRef}
+          className="grid grid-cols-3  bg-gray-100 p-3 bnd"
+        >
           {chunkedItems.map((chunk, index) => (
             <div
               key={index}
-              className="grid grid-cols-2  gap-4 bg-gray-100 p-4 rounded-lg shadow"
+              className="grid grid-cols-2   bg-white  mx-3  shadow rounded "
             >
               {chunk.map((item) => (
                 <div
                   key={item.id}
                   onClick={() => navigate(`/ProductDetails/${item.id}`)}
-                  className="bg-white  relative group rounded-lg shadow cursor-pointer flex flex-col items-center"
+                  className="  my-3 relative group   cursor-pointer flex flex-col items-center"
                 >
-                  <div className=" w-40  h-44 flex items-center justify-center bg-gray-50 rounded">
+                  <div className="w-36  h-44 flex items-center justify-center  rounded">
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="  mix-blend-multiply"
+                      className="mix-blend-multiply max-w-full max-h-full object-contain"
                     />
                   </div>
 
                   <h3 className="text-sm font-semibold text-center mt-2">
                     {item.name.slice(0, 15)}
                   </h3>
-                  <p className="text-red-600 font-bold">{item.price}</p>
+                  <p className="text-red-600 font-bold mb-4">{item.price}</p>
 
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       addToCart(item.id, item.image, item.name, item.price);
                     }}
-                    className="absolute hid bottom-0 left-0 right-0 bg-black text-white py-2 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-b-xl"
+                    className="absolute bottom-0 left-0 right-0 bg-black text-white py-2 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-b-xl"
                   >
                     Add To Cart
                   </button>
@@ -90,6 +95,7 @@ const ForCard = ({ cart, setCart }) => {
         </div>
       </div>
 
+      {/* ✅ Responsive grid for bigger screens */}
       <div className="grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-9 p-6 bg-gray-100 rounded-xl hidden crd2">
         {forItems.map((item) => (
           <div
@@ -97,7 +103,7 @@ const ForCard = ({ cart, setCart }) => {
             onClick={() => navigate(`/ProductDetails/${item.id}`)}
             className="bg-white group cursor-pointer flex flex-col items-center shadow-md hover:shadow-xl rounded-2xl transition-transform duration-300 hover:scale-105"
           >
-            <div className="w-ful h-44 flex items-center justify-center bg-gray-50 rounded-t-2xl overflow-hidden">
+            <div className="w-44 h-44 flex items-center justify-center bg-gray-50 rounded-t-2xl overflow-hidden">
               <img
                 src={item.image}
                 alt={item.name}

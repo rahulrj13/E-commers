@@ -134,7 +134,7 @@ const ExploreProducts = ({ cart, setCart, like, setLike }) => {
            
             <div className="p-4 text-center">
               <h3 className="font-semibold text-lg mb-2 line-clamp-1">{product.name}</h3>
-              <p className="text-red-600 font-bold mb-1">${product.currentPrice}</p>
+              <p className="text-red-600 font-bold mb-1">{product.price}</p>
               <div className="flex justify-center items-center">
                 <div className="flex text-yellow-400">
                   {[...Array(5)].map((_, i) => (

@@ -159,13 +159,16 @@ const Navbaar = ({ cart, like }) => {
                 placeholder="What are you looking for?"
                 className="outline-0  w-[370px] px-3"
               />
-              <IoSearch className=" bg-red-600 text-white text-4xl " />
+              <IoSearch
+                onChange={handleSearchChange}
+                className=" bg-gray-300  text-white text-4xl "
+              />
             </form>
           </div>
 
           <div className=" flex items-center justify-between">
             {filtered.length > 0 && (
-              <div className="absolute bg-white  w-full h-[200px] overflow-y-scroll top-20 left-0 rounded shadow-lg z-50">
+              <div className="absolute bg-white  w-full h-[300px] overflow-y-scroll top-20 left-0 rounded shadow-lg z-50">
                 {filtered.map((item) => (
                   <li
                     key={item.id}

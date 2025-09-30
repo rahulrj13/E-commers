@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
+import { toast } from "react-toastify";
 import {
   isLoggedIn,
   getUserProfile,
@@ -72,6 +73,11 @@ const MyAccount = () => {
     setMessage({ type: "success", text: "Profile updated successfully!" });
 
     setTimeout(() => setMessage({ type: "", text: "" }), 3000);
+    toast.success(" Profile Update successfully!", {
+      position: "top-right",
+      autoClose: 500,
+      theme: "dark",
+    });
   };
 
   const handlePasswordChange = (e) => {
@@ -120,7 +126,6 @@ const MyAccount = () => {
 
   return (
     <div className="px-6 md:px-16 lg:px-24 py-12">
-      
       <div className="flex justify-between items-center mb-6">
         <div className="text-sm text-gray-500">
           <NavLink to="/">Home</NavLink>/
@@ -148,7 +153,6 @@ const MyAccount = () => {
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        
         <div className="space-y-6">
           <div>
             <h3 className="font-bold text-gray-800">Manage My Account</h3>
@@ -199,7 +203,6 @@ const MyAccount = () => {
           </div>
         </div>
 
-       
         <div className="bg-white shadow-md rounded-xl p-6 md:col-span-3">
           <h2 className="text-red-500 text-lg font-semibold mb-6">
             Edit Your Profile
@@ -207,15 +210,13 @@ const MyAccount = () => {
 
           {activeTab === "profile" ? (
             <form className="space-y-6" onSubmit={handleProfileUpdate}>
-            
               <div className="flex justify-center mb-6">
-                <ProfilePhotoUpload 
-                  currentPhoto={profilePhoto} 
-                  onPhotoUpdate={setProfilePhoto} 
+                <ProfilePhotoUpload
+                  currentPhoto={profilePhoto}
+                  onPhotoUpdate={setProfilePhoto}
                 />
               </div>
 
-          
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="text"

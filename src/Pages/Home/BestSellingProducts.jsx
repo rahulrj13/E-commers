@@ -143,7 +143,7 @@ const BestSellingProducts = ({ cart, setCart, like, setLike }) => {
                     product.id,
                     product.image,
                     product.name,
-                    product.currentPrice
+                    product.price
                   );
                 }}
                 className="absolute hid bottom-0 left-0 right-0 bg-black text-white py-2 font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center rounded-b-xl"
@@ -158,7 +158,7 @@ const BestSellingProducts = ({ cart, setCart, like, setLike }) => {
               </h3>
               <div className="flex items-center space-x-2 mb-2">
                 <span className="text-red-600 font-bold">
-                  ${product.currentPrice}
+                  ${product.price}
                 </span>
                 {product.originalPrice && (
                   <span className="text-gray-500 line-through text-sm">

@@ -124,7 +124,7 @@ const FlashSales = ({ setCart }) => {
                       product.id,
                       product.image,
                       product.name,
-                      product.currentPrice
+                      product.price
                     );
                   }}
                   className="absolute bottom-0 left-0 right-0 bg-black text-white py-2 font-medium flex items-center justify-center rounded-b-xl transition-opacity duration-300 opacity-100 md:opacity-0 md:group-hover:opacity-100 crd"
@@ -140,10 +140,10 @@ const FlashSales = ({ setCart }) => {
               </h3>
               <div className="flex items-center space-x-2 mb-2">
                 <span className="text-red-600 font-bold">
-                  ${product.currentPrice}
+                 ₹{product.price}
                 </span>
                 <span className="text-gray-500 line-through text-sm">
-                  ${product.originalPrice}
+                 ₹{product.originalPrice}
                 </span>
               </div>
               <div className="flex items-center">

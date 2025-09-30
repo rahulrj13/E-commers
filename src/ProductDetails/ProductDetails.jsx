@@ -143,7 +143,7 @@ const ProductDetails = ({ cart, setCart, like, setLike }) => {
           </div>
 
           <p className="text-red-600 font-bold text-xl mt-4">
-            ${productData.currentPrice}
+            {productData.price}
           </p>
 
           <p className="text-gray-600 mt-2 leading-relaxed">
@@ -214,7 +214,7 @@ const ProductDetails = ({ cart, setCart, like, setLike }) => {
         </div>
       </div>
 
-      {/* Related products */}
+     
       <div className="mt-16">
         <h3 className="text-2xl font-bold mb-8 flex items-center gap-2">
           <div className="w-2 h-6 bg-red-500 rounded"></div>
